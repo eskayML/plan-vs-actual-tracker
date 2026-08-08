@@ -295,7 +295,10 @@ export default function ReportPage() {
                 </span>
               </div>
               {data.rows.length === 0 ? (
-                <EmptyState title="No rows in this range" />
+                <EmptyState
+                  title="No data in this range"
+                  hint="Add categories, set plans, and log actuals — the report fills in automatically."
+                />
               ) : (
                 <div className="overflow-x-auto p-4 pt-2">
                   <table className="table-clay">

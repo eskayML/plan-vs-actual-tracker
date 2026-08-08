@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { AppShell } from "@/components/app-shell";
 import { Button, Card, Chip, Input, Select, Spinner, ErrorBanner, SuccessBanner, EmptyState } from "@/components/ui";
 import { api, ApiError } from "@/lib/api-client";
@@ -37,6 +38,33 @@ export default function ActualsPage() {
   const [csvText, setCsvText] = useState("");
   const [importing, setImporting] = useState(false);
   const [importResult, setImportResult] = useState<string>("");
+
+  // quick-add category state (shown when the account has none yet)
+  const [newCatName, setNewCatName] = useState("");
+  const [addingCat, setAddingCat] = useState(false);
+
+  async function quickAddCategory(e: React.FormEvent) {
+    e.preventDefault();
+    const name = newCatName.trim();
+    if (!name) return;
+    setAddingCat(true);
+    setError("");
+    setNotice("");
+    try {
+      const res = await api<{ category: Category }>("/api/categories", {
+        method: "POST",
+        body: JSON.stringify({ name }),
+      });
+      setNewCatName("");
+      setCatId(String(res.category.id));
+      await load();
+      setNotice(`Category "${res.category.name}" created — now log your first entry.`);
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : "Failed to create category.");
+    } finally {
+      setAddingCat(false);
+    }
+  }
 
   const load = async () => {
     const [catRes, actRes] = await Promise.all([
@@ -163,6 +191,32 @@ export default function ActualsPage() {
           {/* Log form */}
           <Card className="p-5">
             <h2 className="mb-4 text-base font-extrabold text-clay-800">Log an entry</h2>
+            {categories.length === 0 ? (
+              <div>
+                <div className="rounded-2xl border border-clay-200 bg-clay-100/60 px-4 py-3 text-sm">
+                  <p className="font-extrabold text-clay-800">No categories yet</p>
+                  <p className="mt-0.5 font-semibold text-clay-600">
+                    Create your first category to start logging spend — or set targets on the{" "}
+                    <Link href="/plans" className="font-extrabold text-ember-600 hover:text-ember-700">
+                      Plans page
+                    </Link>
+                    .
+                  </p>
+                </div>
+                <form onSubmit={quickAddCategory} className="mt-4 flex gap-2">
+                  <Input
+                    value={newCatName}
+                    onChange={(e) => setNewCatName(e.target.value)}
+                    placeholder="e.g. Marketing"
+                    required
+                    aria-label="New category name"
+                  />
+                  <Button type="submit" disabled={addingCat} className="shrink-0">
+                    {addingCat ? <Spinner /> : "Add category"}
+                  </Button>
+                </form>
+              </div>
+            ) : (
             <form onSubmit={addActual} className="space-y-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -222,6 +276,7 @@ export default function ActualsPage() {
                 {submitting ? <Spinner /> : "Log actual"}
               </Button>
             </form>
+            )}
           </Card>
 
           {/* CSV import */}
