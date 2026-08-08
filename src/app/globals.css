@@ -1,26 +1,348 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   Claymorphic design system (slightly claymorphic)
+   Warm cream base, extruded "puffy" surfaces, inset inputs,
+   soft layered shadows, rounded friendly type.
+   ============================================================ */
+
+@theme {
+  /* Clay palette — warm, muted, tactile */
+  --color-clay-50: #faf6ef;
+  --color-clay-100: #f3ece0;
+  --color-clay-200: #e9ddc9;
+  --color-clay-300: #dcc9ab;
+  --color-clay-400: #c9ac84;
+  --color-clay-500: #b59063;
+  --color-clay-600: #9c7448;
+  --color-clay-700: #7d5c3a;
+  --color-clay-800: #5f4630;
+  --color-clay-900: #46352a;
+
+  /* Accent (terracotta) */
+  --color-ember-300: #f0b29a;
+  --color-ember-400: #e08f6e;
+  --color-ember-500: #cf7350;
+  --color-ember-600: #b85c3c;
+  --color-ember-700: #96492f;
+
+  /* Sage (positive variance) */
+  --color-sage-100: #e8f0e2;
+  --color-sage-300: #bcd3ab;
+  --color-sage-500: #7fa468;
+  --color-sage-600: #63884e;
+  --color-sage-700: #4d6b3d;
+
+  /* Rose (negative variance) */
+  --color-rose-100: #f8e3de;
+  --color-rose-300: #eab5a8;
+  --color-rose-500: #d47b66;
+  --color-rose-600: #b95e4b;
+  --color-rose-700: #96493a;
+
+  --color-ink: #3d3329;
+  --color-ink-soft: #6b5d4e;
+
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+
+  /* Clay shadow recipes */
+  --shadow-clay: 0 1px 2px rgba(93, 72, 48, 0.18), 0 6px 14px rgba(93, 72, 48, 0.14);
+  --shadow-clay-lg: 0 2px 4px rgba(93, 72, 48, 0.16), 0 12px 28px rgba(93, 72, 48, 0.16);
+  --shadow-clay-pressed: inset 0 2px 6px rgba(93, 72, 48, 0.22);
+  --shadow-inset-input: inset 0 2px 5px rgba(93, 72, 48, 0.18), 0 1px 0 rgba(255, 255, 255, 0.7);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------- Base ---------- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 15% -5%, rgba(224, 143, 110, 0.16), transparent 60%),
+    radial-gradient(1000px 500px at 100% 0%, rgba(127, 164, 104, 0.12), transparent 55%),
+    var(--color-clay-50);
+  color: var(--color-ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Clay surface (extruded card) ---------- */
+
+.clay-card {
+  background: linear-gradient(160deg, #fdfaf4 0%, #f5eee1 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 2px rgba(93, 72, 48, 0.12),
+    0 8px 20px rgba(93, 72, 48, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.clay-card-flat {
+  background: linear-gradient(160deg, #fbf7ef 0%, #f2eadb 100%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 1px 2px rgba(93, 72, 48, 0.1),
+    0 4px 12px rgba(93, 72, 48, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- Clay button (puffy, pressable) ---------- */
+
+.btn-clay {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.08s ease,
+    box-shadow 0.08s ease,
+    filter 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.btn-clay-primary {
+  background: linear-gradient(180deg, #e89a78 0%, #d97c56 100%);
+  color: #fff;
+  box-shadow:
+    0 3px 0 #b0583a,
+    0 6px 14px rgba(185, 94, 75, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  text-shadow: 0 1px 1px rgba(120, 55, 35, 0.3);
+}
+
+.btn-clay-primary:hover {
+  filter: brightness(1.04);
+}
+
+.btn-clay-primary:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #b0583a,
+    0 2px 6px rgba(185, 94, 75, 0.3),
+    inset 0 2px 4px rgba(120, 55, 35, 0.25);
+}
+
+.btn-clay-secondary {
+  background: linear-gradient(180deg, #fbf6ec 0%, #efe4d2 100%);
+  color: var(--color-clay-800);
+  box-shadow:
+    0 3px 0 #cfbea4,
+    0 5px 12px rgba(93, 72, 48, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.btn-clay-secondary:hover {
+  filter: brightness(1.02);
+}
+
+.btn-clay-secondary:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #cfbea4,
+    0 2px 5px rgba(93, 72, 48, 0.14),
+    inset 0 2px 4px rgba(93, 72, 48, 0.14);
+}
+
+.btn-clay-ghost {
+  background: transparent;
+  color: var(--color-clay-700);
+  box-shadow: none;
+  border: 1px solid rgba(157, 116, 72, 0.25);
+}
+
+.btn-clay-ghost:hover {
+  background: rgba(220, 201, 171, 0.25);
+}
+
+.btn-clay-ghost:active {
+  transform: translateY(1px);
+}
+
+.btn-clay-danger {
+  background: linear-gradient(180deg, #efb0a0 0%, #e08a74 100%);
+  color: #fff;
+  box-shadow:
+    0 3px 0 #b0573f,
+    0 5px 12px rgba(185, 94, 75, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-clay-danger:active {
+  transform: translateY(2px);
+  box-shadow:
+    0 1px 0 #b0573f,
+    0 2px 5px rgba(185, 94, 75, 0.25),
+    inset 0 2px 4px rgba(120, 55, 35, 0.25);
+}
+
+.btn-clay:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.25);
+}
+
+/* ---------- Clay input (inset, pressed-in) ---------- */
+
+.input-clay {
+  width: 100%;
+  border-radius: 0.9rem;
+  background: linear-gradient(180deg, #efe6d6 0%, #f6efdf 100%);
+  border: 1px solid rgba(157, 116, 72, 0.22);
+  box-shadow: var(--shadow-inset-input);
+  color: var(--color-ink);
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  outline: none;
+  transition:
+    box-shadow 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.input-clay::placeholder {
+  color: #a99a86;
+  font-weight: 500;
+}
+
+.input-clay:focus {
+  border-color: rgba(207, 115, 80, 0.55);
+  box-shadow:
+    inset 0 2px 5px rgba(93, 72, 48, 0.16),
+    0 0 0 3px rgba(224, 143, 110, 0.22);
+}
+
+.input-clay:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Badges / chips ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.chip-pos {
+  background: var(--color-sage-100);
+  color: var(--color-sage-700);
+  border: 1px solid rgba(127, 164, 104, 0.35);
+}
+
+.chip-neg {
+  background: var(--color-rose-100);
+  color: var(--color-rose-700);
+  border: 1px solid rgba(212, 123, 102, 0.35);
+}
+
+.chip-neutral {
+  background: var(--color-clay-100);
+  color: var(--color-clay-700);
+  border: 1px solid rgba(157, 116, 72, 0.25);
+}
+
+.chip-lock {
+  background: linear-gradient(180deg, #fdf6ec 0%, #f5e6cd 100%);
+  color: #8a6a3a;
+  border: 1px solid rgba(201, 172, 132, 0.5);
+  box-shadow: 0 2px 0 rgba(201, 172, 132, 0.55);
+}
+
+/* ---------- Nav ---------- */
+
+.nav-link {
+  border-radius: 0.9rem;
+  padding: 0.5rem 0.9rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-clay-700);
+  transition: all 0.12s ease;
+}
+
+.nav-link:hover {
+  background: rgba(220, 201, 171, 0.3);
+}
+
+.nav-link-active {
+  background: linear-gradient(180deg, #fdfaf3 0%, #f0e5d2 100%);
+  color: var(--color-ember-700);
+  box-shadow:
+    0 2px 0 #d6c4a8,
+    0 3px 8px rgba(93, 72, 48, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Tables ---------- */
+
+.table-clay {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+}
+
+.table-clay th {
+  text-align: left;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--color-clay-600);
+  padding: 0.6rem 0.9rem;
+  border-bottom: 2px solid rgba(201, 172, 132, 0.35);
+}
+
+.table-clay td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid rgba(220, 201, 171, 0.35);
+  font-weight: 600;
+}
+
+.table-clay tbody tr:hover {
+  background: rgba(243, 236, 224, 0.6);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Misc ---------- */
+
+.tooltip-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #d8c6a8;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+@keyframes clay-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.clay-pop {
+  animation: clay-pop 0.28s ease-out both;
 }

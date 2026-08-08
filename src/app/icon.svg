@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background: clay-50 rounded square with clay-200 border -->
+  <rect width="128" height="128" rx="26" fill="#faf6ef"/>
+  <rect x="2" y="2" width="124" height="124" rx="24" fill="none" stroke="#e9ddc9" stroke-width="4"/>
+
+  <!-- Baseline (clay-200) -->
+  <rect x="14" y="104" width="100" height="4" rx="2" fill="#e9ddc9"/>
+
+  <!-- Month 1: plan (clay-300) vs actual (ember-500) -->
+  <rect x="14" y="74" width="12" height="30" rx="4" fill="#dcc9ab"/>
+  <rect x="29" y="62" width="12" height="42" rx="4" fill="#cf7350"/>
+
+  <!-- Month 2 -->
+  <rect x="51" y="56" width="12" height="48" rx="4" fill="#dcc9ab"/>
+  <rect x="66" y="44" width="12" height="60" rx="4" fill="#cf7350"/>
+
+  <!-- Month 3 -->
+  <rect x="88" y="66" width="12" height="38" rx="4" fill="#dcc9ab"/>
+  <rect x="103" y="52" width="12" height="52" rx="4" fill="#cf7350"/>
+</svg>

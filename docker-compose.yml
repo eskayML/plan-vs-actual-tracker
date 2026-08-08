@@ -1,0 +1,12 @@
+services:
+  app:
+    build: .
+    image: plan-vs-actual-tracker:latest
+    ports:
+      - "3001:3000"
+    volumes:
+      # Persistent SQLite data — survives container rebuilds
+      - ./data:/app/data
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
