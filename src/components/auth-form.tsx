@@ -12,6 +12,7 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -20,11 +21,23 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+
+    if (!isLogin) {
+      if (password.length < 8) {
+        setError("Password must be at least 8 characters.");
+        return;
+      }
+      if (password !== confirmPassword) {
+        setError("Passwords do not match.");
+        return;
+      }
+    }
+
     setLoading(true);
     try {
       await api(`/api/auth/${isLogin ? "login" : "signup"}`, {
         method: "POST",
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email, password, confirmPassword }),
       });
       router.push("/");
       router.refresh();
@@ -81,6 +94,23 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
                 autoComplete={isLogin ? "current-password" : "new-password"}
               />
             </div>
+
+            {!isLogin && (
+              <div>
+                <label className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-clay-600">
+                  Confirm password
+                </label>
+                <Input
+                  type="password"
+                  required
+                  minLength={8}
+                  placeholder="Repeat your password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  autoComplete="new-password"
+                />
+              </div>
+            )}
 
             {error && <ErrorBanner message={error} />}
 
