@@ -31,12 +31,13 @@ RUN groupadd --system --gid 1001 nodejs \
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
 # SQLite database lives here — mount a persistent volume in production
 RUN mkdir -p /app/data && chown nextjs:nodejs /app/data
 VOLUME ["/app/data"]
 
-USER nextjs
 EXPOSE 3000
 
-CMD ["node", "server.js"]
+# Runs as root, fixes volume ownership, then drops to the nextjs user
+ENTRYPOINT ["/entrypoint.sh"]
